@@ -1,0 +1,21 @@
+{
+  "name": "임플란트 문턱 — 65세 완전 무치악 임플란트 급여 판정·본인부담 계산기",
+  "short_name": "임플란트 문턱",
+  "description": "65세 이상 완전 무치악 임플란트 급여 대상과 남은 평생 개수, 완전틀니 7년 조건, 2026 수가 기준 예상 본인부담을 계산합니다. 행정예고안 기준·확정 고시 전. 입력값은 서버로 전송되지 않습니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#F2F5EF",
+  "theme_color": "#073A37",
+  "categories": ["health", "medical", "utilities"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

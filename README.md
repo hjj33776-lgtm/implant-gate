@@ -1,0 +1,85 @@
+# 임플란트 문턱 (IMPLANT GATE)
+
+65세 이상 완전 무치악 임플란트 급여 판정·본인부담 계산기.
+**2026-12-26 확인 · 행정예고안 기준 · 확정 고시 전** — 보건복지부 공고 제2026-0914호(2026-11-24)의 치과임플란트 급여기준 개정안과 2026년 공시 수가를 바탕으로 한 참고용 도구입니다.
+
+- 단독 GitHub Pages: https://hjj33776-lgtm.github.io/implant-gate/
+- 저장소: `hjj33776-lgtm/implant-gate`
+- 아직 하지 않은 것(승인 후): `implant.pickteller.com` 도메인·CNAME, 허브 22종 편입, 패밀리 바 23칩 동기화, `pipeline_status.json` 갱신.
+- 이 저장소에는 `CNAME` 파일이 없고 패밀리 바(`.pf-family`, `.pf-tool`)를 넣지 않았습니다.
+
+## 핵심 기준 (확인일 2026-12-26 11:20 KST)
+
+| 항목 | 내용 |
+|---|---|
+| 시행 목표 | 2027-01-01 진료분부터(1단계 진단·치료계획 시작일 기준) |
+| 대상 | 만 65세 이상 건강보험 가입자·피부양자, 위턱 또는 아래턱 한쪽 완전 무치악(행정예고안) |
+| 개수 | 위·아래 합산 1인당 평생 2개(기존 사용 개수 반영, 의학적 중단은 미포함) |
+| 본인부담률 | 일반 30% / 차상위 C 10%·E·F 20% / 의료급여 1종 10%·2종 20% (종별·입원외래 무관, 본인부담상한제 제외) |
+| 완전틀니 | 건강보험 급여일부터 7년 경과 후 대상 |
+| 급여 재료 | 분리형 식립재료(고정체·지대주), PFM 또는 지르코니아 크라운(2025-02-01 확대) |
+| 비급여 | 오버덴처 전 과정, 뼈이식·상악동거상술·잇몸치료, 맞춤형 지대주, 관골/일체형, PFM·지르코니아 외 보철 등 |
+| 소급 | 2027-01-01 이전 시작 시 소급 없음. 다른 치과에서 1단계 재진단 시 전액 본인부담 조항 |
+| 2026 수가 | 치과의원 1,351,040원(30% 405,100원) / 치과병원 1,409,790원(30% 422,700원) · 행위료 기준, 재료비 별도 |
+| 2027 수가 | 점수당 단가 101.1원→103.5원(고시 제2026-217호, 2027-01-01 시행) → 실제 금액 변동 가능 |
+| 같은 개정안 | 광중합형 복합레진 급여 만 5~12세→13세(2027-01-01, 1인당 약 22만 원 경감 추산) |
+
+### 확정 고시 상태
+
+- 국가법령정보센터 「요양급여의 적용기준 및 방법에 관한 세부사항(보험급여)」 최신 게시본: **고시 제2026-254호(시행 2026-12-08)** — 치과임플란트·레진 개정 미반영.
+- 보건복지부 고시 목록 최신: **제2026-278호(2026-12-24)** — 주요 내용은 FGFR3 유전자 세부검사 건으로 임플란트와 무관.
+- 따라서 2026-12-26 11:20 기준 **무치악 임플란트 확정 고시는 확인되지 않음**. 화면 상단·판정 결과·푸터·출처에 `행정예고안 기준 · 확정 고시 전`을 표시한다.
+
+## 구성
+
+- `index.src.html` — 원본 HTML(본문·FAQ·출처·인라인 히어로 SVG)
+- `assets/app.css` — 딥 틸·민트·소프트 웜 디자인, 반응형(320~1440), 강제 다크 방어, 인쇄
+- `assets/app.js` — 판정·본인부담·7년 날짜·비급여 견적·체크리스트·복사
+- `build.py` — 공방 공통 안내 레이어(`pf_mate`)·브랜드 마크·manifest·robots·sitemap 생성
+- `tools/make_icons.py` — 파비콘 SVG에서 PNG 아이콘·OG 이미지 생성
+- `verify.py` — 자체 검수(로컬/`--live`)
+- `tools/live_shots.py` — 라이브 필수 스크린샷 4장
+
+## 빌드·검수
+
+```bash
+python3 work/venture/implant_gate/build.py
+python3 work/venture/implant_gate/tools/make_icons.py
+python3 work/venture/implant_gate/verify.py            # LOCAL
+python3 work/venture/implant_gate/verify.py --live     # LIVE
+python3 work/venture/implant_gate/tools/live_shots.py
+```
+
+`verify.py` 검사 범위:
+- 정적: 자리표시자, SEO/JSON-LD, 필수 문구·고지, 공식 출처 링크, 단독 배포(패밀리 바·CNAME 없음), 색 대비, manifest·robots·sitemap·아이콘
+- 엔진: `calc` 2×4×3×5×2×3×6 = **4,320건** 전수 대조, 부담률·종별 단가 8건, 7년 날짜 경계·윤년 12건, 판정 5상태, 상수
+- 화면: 기본 결과, 65세 미만·부분 무치악·최근 틀니·7년 날짜·소진·부담률·종별·비급여 견적·초기화, 공유 텍스트, 체크리스트 저장·복원, A4 PDF
+- 폭: 320/360/390/412/768/1280/1440 — 가로 스크롤 0, 넘침 0, 칩·버튼 말줄임 0, 콘솔 오류 0
+- 다크모드 390: `prefers-color-scheme: dark`에서도 라이트 테마 유지
+- 라이브: HTTPS 200, canonical·robots·sitemap·manifest·아이콘/OG
+
+## 갱신 트리거
+
+확정 고시가 공고되면:
+1. 고시 번호·시행일·문구(대상·7년 기산·본인부담률·재료비·재진단)를 원문과 재대조
+2. `index.src.html`의 상단·결과·타임라인·출처의 `행정예고안 기준 · 확정 고시 전` 라벨 교체
+3. 2027 수가 반영 여부 확인 후 `assets/app.js`의 `D.CLINIC`·`D.RATE` 갱신
+4. `build.py` → `make_icons.py` → `verify.py` → `--live` → `live_shots.py`
+5. `build.py`의 `SITE_URL`, canonical, sitemap, manifest를 도메인으로 바꾸고 CNAME 추가(도메인 승인 후)
+
+## 공식 출처
+
+- 보건복지부 제15차 건정심 보도자료(2026-09-08): https://www.mohw.go.kr/gallery.es?act=view&bid=0003&list_no=380402&mid=a10505000000&tag=
+- 공고 제2026-0914호 행정예고(2026-11-24, 공고문 게재): http://www.kmdianews.com/news/articleView.html?idxno=71515
+- 대한병원협회 의견조회(2026-11-25): https://www.kha.or.kr/kha_home/notice_list.do?articleNo=47796&mode=view
+- 국가법령정보센터 요양급여 세부사항 제2026-254호: https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000289388
+- 보건복지부 고시 목록: https://www.mohw.go.kr/board.es?bid=0026&mid=a10409020000
+- 치의신보 2026 수가(2026-01-07): https://www.dailydental.co.kr/news/article.html?no=136277
+- 국가법령정보센터 요양급여비용 내역 제2026-217호(2027-01-01): https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000287058
+- 국민건강보험공단 치과임플란트 급여안내: https://www.nhis.or.kr/nhis/policy/wbhada13600m01.do
+- 심평원 찬11 치과임플란트 인정기준(고시 제2025-23호): https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20250201&mtgMtrRegSno=3&sno=5
+- 국민건강보험공단 노인틀니 급여안내: https://www.nhis.or.kr/static/html/wbma/c/wbmac0217.html
+
+## 주의
+
+이 도구는 의료 진단·유인·중개가 아닌 참고용 정보 도구입니다. 특정 치과를 연결하지 않으며, 최종 급여 여부와 금액은 확정 고시·치과 진단·국민건강보험공단(1577-1000) 등록 결과로 정해집니다.
