@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""라이브(https://hjj33776-lgtm.github.io/implant-gate/) 필수 스크린샷 4장 + 결과 전체.
+"""라이브(https://implant.pickteller.com/) 필수 스크린샷 4장 + 결과 전체.
 
-  screenshots/shot_live_pc_top.png          1280×900 상단
+  screenshots/shot_live_pc_top.png          1280×900 상단 (= shot_implant_domain_pc.png)
+  screenshots/shot_implant_domain_pc.png    1280×900 도메인 상단
   screenshots/shot_live_pc_result.png       1280×900 결과 카드
-  screenshots/shot_live_mobile_390.png      390×844 모바일 상단
+  screenshots/shot_live_mobile_390.png      390×844 모바일 상단 (= shot_implant_mobile_390.png)
+  screenshots/shot_implant_mobile_390.png   390×844 도메인 모바일
   screenshots/shot_live_dark_390.png        390×844 다크모드(강제 다크 방어, 상단)
   screenshots/shot_live_dark_390_result.png (보조) 다크모드 결과
   screenshots/shot_live_mobile_390_result.png (보조) 모바일 결과
@@ -20,7 +22,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHOTS = ROOT / "screenshots"
-URL = "https://hjj33776-lgtm.github.io/implant-gate/"
+URL = "https://implant.pickteller.com/"
 
 
 def goto(pg):
@@ -56,6 +58,7 @@ def main() -> int:
         goto(pg)
         pg.wait_for_timeout(1200)
         pg.screenshot(path=str(SHOTS / "shot_live_pc_top.png"))
+        pg.screenshot(path=str(SHOTS / "shot_implant_domain_pc.png"))
         print("pc_top", pg.title(), "scrollWidth", pg.evaluate("document.documentElement.scrollWidth"), "errs", errs[:2])
         ctx.close()
 
@@ -88,6 +91,7 @@ def main() -> int:
         goto(pg)
         pg.wait_for_timeout(1100)
         pg.screenshot(path=str(SHOTS / "shot_live_mobile_390.png"))
+        pg.screenshot(path=str(SHOTS / "shot_implant_mobile_390.png"))
         pg.evaluate("document.getElementById('result').scrollIntoView({block:'start'})")
         pg.wait_for_timeout(350)
         pg.screenshot(path=str(SHOTS / "shot_live_mobile_390_result.png"))
