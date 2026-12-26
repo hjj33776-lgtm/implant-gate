@@ -3,10 +3,11 @@
 65세 이상 완전 무치악 임플란트 급여 판정·본인부담 계산기.
 **2026-12-26 확인 · 행정예고안 기준 · 확정 고시 전** — 보건복지부 공고 제2026-0914호(2026-11-24)의 치과임플란트 급여기준 개정안과 2026년 공시 수가를 바탕으로 한 참고용 도구입니다.
 
-- 단독 GitHub Pages: https://hjj33776-lgtm.github.io/implant-gate/
+- 배포 주소: https://implant.pickteller.com/ (CNAME `implant.pickteller.com` → 카페24 별칭 CNAME → GitHub Pages, Enforce HTTPS)
+- 구 주소 https://hjj33776-lgtm.github.io/implant-gate/ → 301 → https://implant.pickteller.com/
 - 저장소: `hjj33776-lgtm/implant-gate`
-- 아직 하지 않은 것(승인 후): `implant.pickteller.com` 도메인·CNAME, 허브 22종 편입, 패밀리 바 23칩 동기화, `pipeline_status.json` 갱신.
-- 이 저장소에는 `CNAME` 파일이 없고 패밀리 바(`.pf-family`, `.pf-tool`)를 넣지 않았습니다.
+- 패밀리 바 23칩(22개 도구 + 허브) — 모든 딸깍공방 도구 저장소와 같은 순서, 이 사이트 칩이 `is-here`.
+- 허브 `pickteller.com` 22번째 카드(`임플란트문턱`, 돌봄·복지, NEW)로 편입.
 
 ## 핵심 기준 (확인일 2026-12-26 11:20 KST)
 
@@ -51,10 +52,10 @@ python3 work/venture/implant_gate/tools/live_shots.py
 ```
 
 `verify.py` 검사 범위:
-- 정적: 자리표시자, SEO/JSON-LD, 필수 문구·고지, 공식 출처 링크, 단독 배포(패밀리 바·CNAME 없음), 색 대비, manifest·robots·sitemap·아이콘
+- 정적: 자리표시자, SEO/JSON-LD, 필수 문구·고지, 공식 출처 링크, 패밀리 바 23칩·CNAME, 색 대비, manifest·robots·sitemap·아이콘
 - 엔진: `calc` 2×4×3×5×2×3×6 = **4,320건** 전수 대조, 부담률·종별 단가 8건, 7년 날짜 경계·윤년 12건, 판정 5상태, 상수
 - 화면: 기본 결과, 65세 미만·부분 무치악·최근 틀니·7년 날짜·소진·부담률·종별·비급여 견적·초기화, 공유 텍스트, 체크리스트 저장·복원, A4 PDF
-- 폭: 320/360/390/412/768/1280/1440 — 가로 스크롤 0, 넘침 0, 칩·버튼 말줄임 0, 콘솔 오류 0
+- 폭: 320/360/390/412/768/1280/1440 — 가로 스크롤 0, 넘침 0, 칩·버튼·패밀리 칩 말줄임 0, 콘솔 오류 0
 - 다크모드 390: `prefers-color-scheme: dark`에서도 라이트 테마 유지
 - 라이브: HTTPS 200, canonical·robots·sitemap·manifest·아이콘/OG
 
@@ -65,7 +66,7 @@ python3 work/venture/implant_gate/tools/live_shots.py
 2. `index.src.html`의 상단·결과·타임라인·출처의 `행정예고안 기준 · 확정 고시 전` 라벨 교체
 3. 2027 수가 반영 여부 확인 후 `assets/app.js`의 `D.CLINIC`·`D.RATE` 갱신
 4. `build.py` → `make_icons.py` → `verify.py` → `--live` → `live_shots.py`
-5. `build.py`의 `SITE_URL`, canonical, sitemap, manifest를 도메인으로 바꾸고 CNAME 추가(도메인 승인 후)
+5. 도메인은 이미 `https://implant.pickteller.com/` — `SITE_URL`·CNAME·robots·sitemap 그대로 두고 재빌드
 
 ## 공식 출처
 

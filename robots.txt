@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hjj33776-lgtm.github.io/implant-gate/sitemap.xml
+Sitemap: https://implant.pickteller.com/sitemap.xml

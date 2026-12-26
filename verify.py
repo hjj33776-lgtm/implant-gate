@@ -3,7 +3,7 @@
 
 사용:
   python3 work/venture/implant_gate/verify.py                 # 로컬 (index.html + 로컬 서버)
-  python3 work/venture/implant_gate/verify.py --live          # https://hjj33776-lgtm.github.io/implant-gate/
+  python3 work/venture/implant_gate/verify.py --live          # https://implant.pickteller.com/
   python3 work/venture/implant_gate/verify.py --live <URL>
 """
 from __future__ import annotations
@@ -30,7 +30,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PORT = 8983
-LIVE = "https://hjj33776-lgtm.github.io/implant-gate/"
+LIVE = "https://implant.pickteller.com/"
 SITE_URL = LIVE
 SHOTS = ROOT / "screenshots"
 
@@ -171,10 +171,20 @@ def static_checks(html: str, rep: Report):
     rep.check('assets/favicon.svg' in html and 'apple-touch-icon' in html, "정적: 파비콘·애플 아이콘")
     rep.check('id="pf-motion"' in html and 'id="pf-mate"' in html, "정적: 공방 모션·안내 레이어")
 
-    # 단독 배포 범위 — 허브/패밀리 바/DNS 미변경 표현 확인
-    rep.check('class="pf-family"' not in html and 'class="pf-tool' not in html, "정적: 패밀리 바 22/23칩 미삽입(단독 배포)")
-    rep.check(not (ROOT / "CNAME").exists(), "정적: CNAME 없음(도메인 승인 전)")
-    rep.check('implant.pickteller.com' not in html, "정적: 도메인 선반영 없음")
+    # 패밀리 바 23칩(22개 도구 + 허브) + 커스텀 도메인
+    nav = html[html.find('<nav class="pf-family"'):]
+    nav = nav[:nav.find("</nav>")]
+    chips = re.findall(r'<a class="pf-tool[^"]*"', nav)
+    rep.check(len(chips) == 23, "정적: 패밀리 바 23칩", str(len(chips)))
+    rep.check(nav.count('class="pf-tool is-here" aria-current="page" href="./"') == 1, "정적: 현재 도구 is-here 1개")
+    rep.check('class="pf-tool is-hub"' in nav and "https://pickteller.com/" in nav, "정적: 허브 칩 is-hub")
+    for sub in ("tax", "forms", "quote", "payout", "seller", "homeshop", "care", "stay", "pension", "chairstack",
+                "benefit", "saju", "vitals", "imo", "exit", "lighthouse", "jeonse", "customs", "rental", "alba"):
+        rep.check(f"https://{sub}.pickteller.com/" in nav, f"정적: 패밀리 링크 {sub}")
+    rep.check("https://move.pickteller.com/" in nav, "정적: 패밀리 링크 move(이전수당)")
+    rep.check('implant.pickteller.com' in html, "정적: 도메인 반영")
+    rep.check((ROOT / "CNAME").exists() and (ROOT / "CNAME").read_text(encoding="utf-8").strip() == "implant.pickteller.com",
+              "정적: CNAME implant.pickteller.com")
     rep.check('https://pickteller.com/' in html, "정적: 허브 링크")
 
     # 필수 문구·고지
@@ -612,7 +622,11 @@ def browser_checks(base: str, rep: Report, live: bool):
               .filter(e => e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 4)
               .map(e => (e.className || e.tagName) + ':' + e.textContent.trim().slice(0,18))""")
             rep.check(not ell, f"폭 {w}: 칩·버튼·선택지 말줄임 0", str(ell[:5]))
-            rep.check(q.locator(".pf-family").count() == 0, f"폭 {w}: 패밀리 바 미삽입")
+            rep.check(q.locator(".pf-family .pf-tool").count() == 23, f"폭 {w}: 패밀리 바 23칩 렌더",
+                      str(q.locator(".pf-family .pf-tool").count()))
+            fell = q.evaluate("""() => [...document.querySelectorAll('.pf-family .pf-txt b, .pf-family .pf-txt i')]
+              .filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent)""")
+            rep.check(not fell, f"폭 {w}: 패밀리 칩 말줄임 0", str(fell[:4]))
             if w in (320, 390, 1280, 1440):
                 q.screenshot(path=str(SHOTS / f"verify_{w}_top.png"))
             c.close()

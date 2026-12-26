@@ -669,3 +669,33 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   .result-notes li::before{width:3px;height:3px;top:.58em}
   a{color:#0D2928;text-decoration:none}
 }
+
+/* ── 패밀리 바 23칩(22개 도구 + 허브) ── */
+.pf-family{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:2px 0 4px;flex:1 0 100%;width:100%}
+.pf-tool{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:13px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);text-decoration:none;color:#C8DDD3;transition:.16s;min-width:0}
+.pf-tool:hover{border-color:rgba(82,228,197,.45);background:rgba(255,255,255,.10);transform:translateY(-2px)}
+.pf-mark{flex:none;display:grid;place-items:center;line-height:0;border-radius:9px;overflow:hidden}
+.pf-mark svg{width:26px;height:26px}
+.pf-txt{display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%;line-height:1.32}
+.pf-txt b{font-size:12.2px;font-weight:800;color:#F2F6FC;letter-spacing:-.01em;display:block;
+  max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-txt i{font-style:normal;font-size:9px;color:#8EA89B;letter-spacing:.045em;
+  text-transform:uppercase;display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-tool.is-here{border-color:rgba(82,228,197,.7);background:rgba(82,228,197,.14);box-shadow:inset 0 0 0 1px rgba(82,228,197,.2)}
+.pf-tool.is-here .pf-txt i{color:#9BEFDD}
+/* 23칩: 22개 도구는 2·5열에 꽉 차고, 4·5열 마지막 줄은 이전수당(2칸)·임플란트 문턱(1칸)·허브(1·2칸)가 나눠 채운다 */
+@media (max-width:767px){.pf-family{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pf-family>.pf-tool:last-child{grid-column:1/-1!important;justify-content:center!important}}
+@media (min-width:768px){.pf-family{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1000px){.pf-family{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (min-width:768px) and (max-width:999px){
+  .pf-family>.pf-tool:nth-last-child(3){grid-column:span 2!important;justify-content:center!important}
+  .pf-family>.pf-tool:nth-last-child(2){grid-column:span 1!important;justify-content:center!important}
+  .pf-family>.pf-tool:last-child{grid-column:span 1!important;justify-content:center!important}}
+@media (min-width:1000px){
+  .pf-family>.pf-tool:nth-last-child(3){grid-column:span 2!important;justify-content:center!important}
+  .pf-family>.pf-tool:nth-last-child(2){grid-column:span 1!important;justify-content:center!important}
+  .pf-family>.pf-tool:last-child{grid-column:span 2!important;justify-content:center!important}}
+@media (max-width:380px){.pf-family{gap:6px}.pf-tool{padding:8px 7px;gap:6px}
+  .pf-mark svg{width:24px;height:24px}.pf-txt b{font-size:11.4px}.pf-txt i{font-size:8.4px}}
