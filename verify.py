@@ -171,11 +171,11 @@ def static_checks(html: str, rep: Report):
     rep.check('assets/favicon.svg' in html and 'apple-touch-icon' in html, "정적: 파비콘·애플 아이콘")
     rep.check('id="pf-motion"' in html and 'id="pf-mate"' in html, "정적: 공방 모션·안내 레이어")
 
-    # 패밀리 바 23칩(22개 도구 + 허브) + 커스텀 도메인
+    # 패밀리 바 24칩(23개 도구 + 허브) + 커스텀 도메인
     nav = html[html.find('<nav class="pf-family"'):]
     nav = nav[:nav.find("</nav>")]
     chips = re.findall(r'<a class="pf-tool[^"]*"', nav)
-    rep.check(len(chips) == 23, "정적: 패밀리 바 23칩", str(len(chips)))
+    rep.check(len(chips) == 24, "정적: 패밀리 바 24칩", str(len(chips)))
     rep.check(nav.count('class="pf-tool is-here" aria-current="page" href="./"') == 1, "정적: 현재 도구 is-here 1개")
     rep.check('class="pf-tool is-hub"' in nav and "https://pickteller.com/" in nav, "정적: 허브 칩 is-hub")
     for sub in ("tax", "forms", "quote", "payout", "seller", "homeshop", "care", "stay", "pension", "chairstack",
@@ -622,7 +622,7 @@ def browser_checks(base: str, rep: Report, live: bool):
               .filter(e => e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 4)
               .map(e => (e.className || e.tagName) + ':' + e.textContent.trim().slice(0,18))""")
             rep.check(not ell, f"폭 {w}: 칩·버튼·선택지 말줄임 0", str(ell[:5]))
-            rep.check(q.locator(".pf-family .pf-tool").count() == 23, f"폭 {w}: 패밀리 바 23칩 렌더",
+            rep.check(q.locator(".pf-family .pf-tool").count() == 24, f"폭 {w}: 패밀리 바 24칩 렌더",
                       str(q.locator(".pf-family .pf-tool").count()))
             fell = q.evaluate("""() => [...document.querySelectorAll('.pf-family .pf-txt b, .pf-family .pf-txt i')]
               .filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent)""")
