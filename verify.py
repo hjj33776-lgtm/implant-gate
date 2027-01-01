@@ -48,7 +48,7 @@ class Report:
 
 
 # ── 독립 참조 모델 ───────────────────────────────────────────────────────
-AS_OF = "2026-12-26"
+AS_OF = "2027-01-01"
 START = "2027-01-01"
 RATE_KEYS = ["general", "cs_c", "cs_ef", "med1", "med2"]
 RATE_R = {"general": 30, "cs_c": 10, "cs_ef": 20, "med1": 10, "med2": 20}
@@ -189,25 +189,29 @@ def static_checks(html: str, rep: Report):
 
     # 필수 문구·고지
     must = [
-        "행정예고안 기준 · 확정 고시 전", "확정 고시 전", "행정예고안", "확인일 2026-12-26", "공고 제2026-0914호",
+        "확정 고시 제2026-297호 · 2027-01-01 시행", "확정 고시", "확인일 2027-01-01", "고시 제2026-297호", "공고 제2026-0914호",
+        "제2026-309호", "2027-02-01", "1962년생", "사전등록 필수", "230만 원",
         "2027-01-01 진료분", "만 65세 이상", "완전 무치악", "위턱 또는 아래턱", "한쪽 턱",
         "평생 2개", "위·아래 합산", "1인당 평생 2개", "7년", "완전틀니", "오버덴처", "피개의치",
         "뼈이식", "상악동거상술", "잇몸치료", "맞춤형 지대주", "재료비", "고정체", "지대주", "별도",
         "본인부담상한제", "소급", "1단계 진단", "치료계획", "다른 치과", "전액 본인부담",
         "일반 30%", "차상위", "의료급여 1종", "2종", "10%", "20%", "종별·입원외래 구분 없이",
         "1,351,040원", "405,100원", "1,409,790원", "422,700원", "810,200원", "845,400원",
-        "2026 수가", "2027년", "103.5원", "228만 원", "약 7만 명", "1,600억",
+        "2026 수가", "2027년", "103.5원", "약 7만 명",
         "광중합형 복합레진", "13세", "22만 원", "308억",
         "부분 무치악", "잔존 치근", "자연치", "PFM", "지르코니아", "분리형",
         "1577-1000", "사전등록", "공식 서비스가 아닌", "참고용", "서버로 전송되지 않아요",
-        "제2026-254호", "제2026-278호", "FGFR3", "12-24",
-        "치과에 물어볼 4가지", "완전틀니 급여일", "비급여 견적", "치과의원", "치과병원"
+                "치과에 물어볼 4가지", "완전틀니 급여일", "비급여 견적", "치과의원", "치과병원"
     ]
     for m in must:
         rep.check(m in html, f"정적: 문구 '{m}'")
 
     # 공식 출처 링크
     for u in (
+        "https://www.korea.kr/news/policyNewsView.do?newsId=148979109",
+        "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796006",
+        "https://www.kha.or.kr/kha_home/notice_view.do?articleNo=47973&amp;mode=view",
+        "https://www.kha.or.kr/kha_home/notice_view.do?articleNo=47990&amp;mode=view",
         "https://www.mohw.go.kr/gallery.es?act=view&amp;bid=0003&amp;list_no=380402&amp;mid=a10505000000&amp;tag=",
         "http://www.kmdianews.com/news/articleView.html?idxno=71515",
         "https://www.kha.or.kr/kha_home/notice_list.do?articleNo=47796&amp;mode=view",
@@ -325,7 +329,7 @@ def engine_checks(pg, rep: Report):
 
     # ④ 7년 날짜 경계·윤년
     dates = ["2019-12-25", "2019-12-26", "2020-01-01", "2020-01-02", "2023-05-10", "2024-02-29",
-             "2026-12-26", "2026-12-27", "2030-01-01", "2024-02-30", "", "abc"]
+             "2026-12-26", "2026-12-27", "2027-01-01", "2027-01-02", "2030-01-01", "2024-02-30", "", "abc"]
     bad = []
     for d in dates:
         got = pg.evaluate("d => window.ImplantGate.dateInfo(d)", d)
@@ -337,8 +341,8 @@ def engine_checks(pg, rep: Report):
             bad.append((d, got, exp))
     rep.check(not bad, f"엔진: 7년 날짜 {len(dates)}건 경계·윤년", str(bad[:3]))
     d = pg.evaluate("window.ImplantGate.dateInfo('2020-01-01')")
-    rep.check(d["anniversary"] == "2027-01-01" and d["canStart"] == "2027-01-01" and d["passed"] is False,
-              "엔진: 2020-01-01 틀니 → 2027-01-01부터 가능", str(d))
+    rep.check(d["anniversary"] == "2027-01-01" and d["canStart"] == "2027-01-01" and d["passed"] is True,
+              "엔진: 2020-01-01 틀니 → 2027-01-01 경과·가능", str(d))
     d = pg.evaluate("window.ImplantGate.dateInfo('2024-02-29')")
     rep.check(d["anniversary"] == "2031-03-01" or d["anniversary"] == "2031-02-28",
               "엔진: 윤년 2024-02-29 + 7년 처리", str(d))
@@ -356,8 +360,8 @@ def engine_checks(pg, rep: Report):
 
     # ⑥ 상수 노출
     d = pg.evaluate("window.ImplantGate.D")
-    rep.check(d["AS_OF"] == "2026-12-26" and d["START"] == "2027-01-01" and d["MAX_LIFE"] == 2
-              and d["DENTURE_YEARS"] == 7 and d["CONFIRM_DATE"] == "2026-12-26", "엔진: 규정 상수")
+    rep.check(d["AS_OF"] == "2027-01-01" and d["START"] == "2027-01-01" and d["MAX_LIFE"] == 2
+              and d["DENTURE_YEARS"] == 7 and d["CONFIRM_DATE"] == "2027-01-01", "엔진: 규정 상수")
 
 
 # ── 브라우저 검사 ────────────────────────────────────────────────────────
@@ -415,9 +419,9 @@ def browser_checks(base: str, rep: Report, live: bool):
         engine_checks(pg, rep)
 
         # 확정 고시 전 라벨이 상단·결과에 또렷
-        rep.check("행정예고안 기준 · 확정 고시 전" in txt(pg, ".pre-main"), "기본: 상단 라벨")
-        rep.check("확정 고시 전" in txt(pg, "#verdict .vk"), "기본: 결과 라벨")
-        rep.check("행정예고안 기준 · 확정 고시 전" in txt(pg, "#v-chips"), "기본: 결과 칩 라벨")
+        rep.check("확정 고시 제2026-297호 · 2027-01-01 시행" in txt(pg, ".pre-main"), "기본: 상단 라벨")
+        rep.check("고시 제2026-297호" in txt(pg, "#verdict .vk"), "기본: 결과 라벨")
+        rep.check("확정 고시 제2026-297호 · 2027-01-01 시행" in txt(pg, "#v-chips"), "기본: 결과 칩 라벨")
 
         # 기본 상태·결과
         st0 = pg.evaluate("window.ImplantGate.state()")
@@ -451,7 +455,7 @@ def browser_checks(base: str, rep: Report, live: bool):
         g_row = txt(pg, '#rate-body tr[data-rate="general"]')
         rep.check("30%" in g_row and "405,100원" in g_row and "810,200원" in g_row, "기본: 일반 행 405,100/810,200")
         fn = txt(pg, "#notes")
-        for phrase in ("재료비는 별도", "오버덴처", "본인부담상한제", "소급", "FGFR3", "참고용"):
+        for phrase in ("재료비는 별도", "오버덴처", "본인부담상한제", "소급", "확정 고시 제2026-297호", "참고용"):
             rep.check(phrase in fn, f"기본: 결과 고지 — {phrase}")
 
         # 접기: 세부 조정
@@ -493,8 +497,8 @@ def browser_checks(base: str, rep: Report, live: bool):
                   and pg.is_checked("#denture-old"), "조작: 틀니 2019-01-01 → 7년 경과·가능", txt(pg, "#v-main"))
         rep.check("7년 경과" in txt(pg, "#denture-result") and "ok" in pg.locator("#denture-result").get_attribute("class"),
                   "조작: 7년 계산 경과 문구", txt(pg, "#denture-result"))
-        pg.fill("#denture-date", "2026-12-27"); pg.wait_for_timeout(180)
-        rep.check("오늘(2026-12-26) 이후" in txt(pg, "#denture-result") and "warn" in pg.locator("#denture-result").get_attribute("class"),
+        pg.fill("#denture-date", "2027-01-02"); pg.wait_for_timeout(180)
+        rep.check("오늘(2027-01-01) 이후" in txt(pg, "#denture-result") and "warn" in pg.locator("#denture-result").get_attribute("class"),
                   "조작: 미래 틀니 날짜 → 경고", txt(pg, "#denture-result"))
         pg.click('label.opt:has(#denture-none)'); pg.wait_for_timeout(150)
         rep.check(pg.input_value("#denture-date") == "" and "완전틀니 급여일을 입력하면" in txt(pg, "#denture-result"),
@@ -547,7 +551,7 @@ def browser_checks(base: str, rep: Report, live: bool):
                   and pg.is_checked('input[name="rate"][value="general"]'),
                   "조작: 초기화 → 기본값 복원")
         share = pg.evaluate("window.ImplantGate.shareText(false)")
-        for needle in ("임플란트 문턱", "확인일 2026-12-26", "행정예고안 기준 · 확정 고시 전", "가능성 있음 최대 2개",
+        for needle in ("임플란트 문턱", "확인일 2027-01-01", "확정 고시 제2026-297호 · 2027-01-01 시행", "가능성 있음 최대 2개",
                        "예상 본인부담(행위료): 810,200원", "재료비(고정체·지대주) 별도", "오버덴처·뼈이식·잇몸치료 비급여",
                        "본인부담상한제 제외", "소급 불가"):
             rep.check(needle in share, f"공유: 요약 '{needle}'")
