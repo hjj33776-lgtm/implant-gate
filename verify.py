@@ -418,7 +418,7 @@ def browser_checks(base: str, rep: Report, live: bool):
 
         engine_checks(pg, rep)
 
-        # 확정 고시 전 라벨이 상단·결과에 또렷
+        # 확정 고시 라벨이 상단·결과에 또렷
         rep.check("확정 고시 제2026-297호 · 2027-01-01 시행" in txt(pg, ".pre-main"), "기본: 상단 라벨")
         rep.check("고시 제2026-297호" in txt(pg, "#verdict .vk"), "기본: 결과 라벨")
         rep.check("확정 고시 제2026-297호 · 2027-01-01 시행" in txt(pg, "#v-chips"), "기본: 결과 칩 라벨")

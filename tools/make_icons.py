@@ -104,7 +104,7 @@ p{{position:relative;margin:18px 0 0;font-size:19px;color:#B9D8D1;letter-spacing
 </style></head><body><div class="wrap">
 <div class="line"></div>
 <div class="brand">{SVG}<span><b>임플란트 문턱</b><i>IMPLANT GATE</i></span></div>
-<div class="pre">행정예고안 기준 · 확정 고시 전</div>
+<div class="pre">확정 고시 제2026-297호 · 2027-01-01 시행</div>
 <h1>이가 없어도,<br><em>2개는 문턱을 넘습니다</em></h1>
 <p>65세 이상 · 위턱 또는 아래턱 완전 무치악<br>3개만 고르면 대상 여부와 예상 본인부담까지</p>
 <div class="chips"><span class="chip">평생 2개</span><span class="chip">의원 40만 5,100원</span><span class="chip">완전틀니 7년</span></div>
@@ -115,7 +115,7 @@ p{{position:relative;margin:18px 0 0;font-size:19px;color:#B9D8D1;letter-spacing
   <div class="row r3"><span>평생 한도</span><i style="--w:100%"></i><em>2개</em></div>
   <div class="total"><span>재료비·비급여 별도</span><b>행위료 기준</b></div>
 </div>
-<div class="foot">확인일 2026-12-26 · 확정 고시 전 · 참고용</div>
+<div class="foot">확인일 2027-01-01 · 확정 고시 제2026-297호 · 2027-01-01 시행 · 참고용</div>
 </div></body></html>"""
         pg.set_viewport_size({"width": 1200, "height": 630})
         pg.set_content(og)
